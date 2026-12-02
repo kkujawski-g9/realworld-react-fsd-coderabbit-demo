@@ -46,7 +46,12 @@ module.exports = {
   },
   overrides: [
     {
-      files: ['src/shared/lib/test/**/*.{js,ts,jsx,tsx}', 'cypress.config.ts', 'cypress/**'],
+      files: [
+        'src/**/*.{spec,test}.{js,ts,jsx,tsx}',
+        'src/shared/lib/test/**/*.{js,ts,jsx,tsx}',
+        'cypress.config.ts',
+        'cypress/**',
+      ],
       rules: {
         'import/no-extraneous-dependencies': ['off'],
       },
