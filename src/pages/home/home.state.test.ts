@@ -50,6 +50,15 @@ describe('home.state', () => {
       },
     );
 
+    it('accepts max safe integer offset', () => {
+      const result = parseHomeSearchParams(new URLSearchParams(`offset=${Number.MAX_SAFE_INTEGER}`));
+
+      expect(result).toEqual({
+        limit: 10,
+        offset: Number.MAX_SAFE_INTEGER,
+      });
+    });
+
     it('trims valid tag and ignores blank tags or unsupported feed values', () => {
       expect(parseHomeSearchParams(new URLSearchParams('tag=%20react%20'))).toEqual({
         limit: 10,
